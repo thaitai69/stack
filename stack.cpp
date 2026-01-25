@@ -94,41 +94,66 @@ void menuUndoByID() {
 int main() {
     int choice, idCount = 1;
     string name;
+
     while (true) {
-        int choice;
         cout << "1. Thuc hien thao tac moi\n2. Undo\n3. Redo\n4. Xem lich su\n5. Tro ve thao tac theo ID\n6. Thoat\n ";
-        cout<< "Chon:";
-        cin >> choice;
-        if (cin.fail()) {
-        cin.clear();                // xóa trạng thái lỗi
-        cin.ignore(1000, '\n');     // bỏ hết rác trong buffer
-        cout << ">> Chi duoc nhap so , xin vui long nhap lai ! (1-6)\n";
-        continue;                   // quay lại menu
-    }
+        string input;
+        cout << "Chon: ";
+        cin >> input;
+
+        // kiểm tra có phải toàn số không
+        bool isNumber = true;
+        for (char c : input) {
+            if (!isdigit(c)) {
+                isNumber = false;
+                break;
+            }
+        }
+
+        if (!isNumber) {
+            cout << "Thao tac khong hop le! Vui long nhap tu 1-6\n";
+            continue;
+        }
+
+        choice = stoi(input);
+
+        if (choice < 1 || choice > 6) {
+            cout << "Thao tac khong hop le! Vui long nhap tu 1-6\n";
+            continue;
+        }
+
         switch (choice) {
             case 1:
                 cout << "Nhap ten thao tac: ";
-                cin.ignore();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
                 getline(cin, name);
+                if (name.empty()) {
+             cout << ">> Khong hop le! Yeu cau nhap thao tac\n";
+             break;
+             }
                 thucHienThaoTac(idCount++, name);
                 break;
+
             case 2:
                 undo();
                 break;
+
             case 3:
                 redo();
                 break;
+
             case 4:
                 showHistory();
                 break;
+
             case 5:
                 menuUndoByID();
                 break;
+
             case 6:
                 return 0;
-            default:
-                cout << "Lua chon khong hop le!" << endl;
         }
     }
     return 0;
 }
+
